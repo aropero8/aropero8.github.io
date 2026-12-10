@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Alberto Ropero Vivas</title>
+<meta name="description" content="Técnico de Robótica y Automatización Industrial en Madrid: brazos industriales, robots móviles, cuadrúpedos, ROVs e IA aplicada a robots. Robotics &amp; Industrial Automation Technician.">
+<meta name="author" content="Alberto Ropero Vivas">
+<meta name="theme-color" content="#d9cdf6">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Alberto Ropero Vivas · Robótica y Automatización Industrial">
+<meta property="og:description" content="Brazos industriales, robots móviles, cuadrúpedos, ROVs e IA aplicada a robots. Robotics &amp; Industrial Automation Technician.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='32' fill='%2321183a'/%3E%3Ctext x='32' y='42' font-family='Arial,sans-serif' font-weight='700' font-size='26' text-anchor='middle' fill='%23d9cdf6'%3EAR%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&family=Figtree:wght@400;500;600&display=swap">
+<style>
+/* VOICE occasion: personal site of a robotics technician, confident and hands-on
+   IDEA a robot workcell: safety orange machine paint, concrete beads, joint readouts like a teach pendant
+   PICTURE a live arm extruding a piece layer by layer, drawn at real size, with its joint angles
+   COLOUR robot orange hero and footer fields, white ground, concrete grey panels, graphite band
+   TYPE Archivo expanded 800 for display, Archivo normal width for text
+   LAYOUT name across the top, cell drawing 2/3 with intro 1/3; phone: name, cell, intro */
+:root{color-scheme:light dark;
+--bg:light-dark(#fdfcff,#15121d);
+--ink:light-dark(#1c1729,#eeebf5);
+--mute:light-dark(#5a5e63,#a4a9ae);
+--line:light-dark(#e3ddf2,#2f2940);
+--con:light-dark(#f1edfb,#1f1a2b);
+--org:light-dark(#d9cdf6,#2b2244);
+--acc:light-dark(#6f4fe0,#b9a6ff);
+--orgt:light-dark(#5a3cc9,#c5b6ff);
+--dk:light-dark(#1f1830,#100c1a);
+--on:light-dark(#21183a,#efeaff);
+--arm:light-dark(#fffdfb,#e4dcfb);--arms:light-dark(#b3a2e6,#8f7fcf);
+--floor:light-dark(#c7b8f0,#3a2f5a);
+--disp:"Outfit","Trebuchet MS",system-ui,sans-serif;--text:"Figtree",system-ui,-apple-system,"Segoe UI",sans-serif}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--text);overflow-x:clip}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--org);z-index:20}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.band{padding-block:clamp(40px,6vw,88px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.in{max-width:1240px;margin:0 auto}
+h1,h2,h3{font-family:var(--disp);margin:0;text-wrap:balance;letter-spacing:-.02em;line-height:1.05}
+h2{font-size:clamp(32px,4.4vw,52px);font-weight:700}
+h3{font-size:20px;font-weight:600}
+p{margin:0}
+.lead{color:var(--mute);max-width:60ch;font-size:17px}
+.head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:12px 32px;margin-bottom:clamp(24px,3vw,40px)}
+
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:10;background:var(--org);color:var(--on);padding-block:12px;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+nav .in{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.mark{font-family:var(--disp);font-weight:800;font-size:20px;text-decoration:none;width:44px;height:44px;display:grid;place-items:center;border-radius:50%;background:var(--on);color:var(--org)}
+nav ul{display:flex;gap:4px;list-style:none;margin:0;padding:0;overflow-x:auto}
+nav ul a{display:block;padding:10px 12px;border-radius:99px;text-decoration:none;font-weight:600;font-size:15px;white-space:nowrap}
+nav ul a:hover{background:color-mix(in srgb,var(--on) 12%,transparent)}
+
+[hidden]{display:none!important}
+.lang{display:flex;flex:none;border:2px solid var(--on);border-radius:99px;padding:2px;gap:2px}
+.lang button{font:600 13px var(--text);min-width:42px;min-height:38px;border:0;border-radius:99px;background:transparent;color:var(--on);cursor:pointer}
+.lang button[aria-pressed=true]{background:var(--on);color:var(--org)}
+nav ul{flex:1 1 auto;justify-content:flex-end;min-width:0}
+.hero{background:radial-gradient(55% 60% at 85% 62%,color-mix(in srgb,var(--acc) 22%,transparent),transparent 70%),var(--org);color:var(--on);padding-top:clamp(16px,3vw,40px);padding-bottom:0}
+.wave{display:block;width:100%;height:clamp(28px,4vw,56px);fill:var(--org)}
+.wave.up{transform:scaleY(-1);margin-bottom:-1px}
+.hero h1{font-size:clamp(48px,8.5vw,120px);font-weight:700;line-height:.95;letter-spacing:-.04em}
+.hgrid{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:clamp(20px,3vw,48px);margin-top:clamp(20px,3vw,40px);align-items:stretch}
+.fig{position:relative;min-height:420px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%;overflow:hidden}
+.ro{position:absolute;top:8px;right:0;text-align:right;font-variant-numeric:tabular-nums;font-size:14px;line-height:1.35}
+.ro b{display:block;font-family:var(--disp);font-weight:600;font-size:22px}
+.side{display:flex;flex-direction:column;justify-content:space-between;gap:24px;padding-bottom:22px}
+.role{font-family:var(--disp);font-weight:600;font-size:clamp(20px,2vw,26px);line-height:1.15}
+.side p.t{font-size:17px}
+.role .en{display:block;font-family:var(--text);font-weight:500;font-size:16px;margin-top:6px;opacity:.75}
+.btns{display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:99px;font:600 15px var(--text);text-decoration:none;cursor:pointer;border:2px solid var(--on);background:transparent;color:var(--on);transition:transform .15s}
+.btn.solid{background:var(--on);color:var(--org)}
+.btn:hover{transform:translateY(-2px)}
+.bead{fill:#e6e1da;stroke:#a39b90;stroke-width:1}
+.bead.now{fill:#f6f3ee}
+.lk{stroke:var(--arm);stroke-linecap:round}
+.lh{stroke:#fff;stroke-linecap:round;opacity:.7}
+.ls{stroke:var(--arms);stroke-linecap:round}
+.jt{fill:var(--on)}.ji{fill:var(--acc)}
+.ped{fill:var(--arm)}.pds{fill:var(--arms)}
+
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:20px}
+.card{display:flex;flex-direction:column;border-radius:28px;overflow:hidden;background:var(--bg);border:1px solid var(--line);transition:transform .2s,border-color .2s}
+.card:hover{transform:translateY(-4px);border-color:var(--acc)}
+.card .pic{background:radial-gradient(70% 80% at 50% 100%,color-mix(in srgb,var(--acc) 14%,transparent),transparent 70%),var(--con);margin:8px 8px 0;border-radius:22px;aspect-ratio:10/7;max-width:100%;display:grid;place-items:center;color:var(--ink)}
+.card .pic svg{width:100%;height:100%;transition:transform .35s}
+.card:hover .pic svg{transform:scale(1.05)}
+.card .tx{padding:18px 20px 22px;display:flex;flex-direction:column;gap:8px}
+.tag{font-size:14px;font-weight:600;color:var(--orgt)}
+.card .tx p{color:var(--mute);font-size:15px}
+.card.wide{grid-column:1/-1;flex-direction:row}
+.card.wide .pic{flex:0 0 38%;aspect-ratio:auto;min-height:220px;margin:8px 0 8px 8px}
+.card.wide .tx{justify-content:center;padding:24px 32px;max-width:60ch}
+@media(max-width:600px){.card.wide{flex-direction:column}.card.wide .pic{aspect-ratio:10/7;min-height:0;margin:8px 8px 0}.card.wide .tx{padding:18px 20px 22px}}
+.k{fill:currentColor}.s{fill:none;stroke:currentColor;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}.c{fill:var(--bg);stroke:currentColor;stroke-width:2.5}.o{fill:var(--acc)}.oc{fill:var(--acc);opacity:.22}
+
+.lab{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:start}
+.labt{display:flex;flex-direction:column;gap:20px}
+.pts{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:12px}
+.pts li{padding-left:24px;position:relative;max-width:62ch}
+.pts li::before{content:"";position:absolute;left:0;top:.5em;width:11px;height:11px;border-radius:50%;background:var(--acc)}
+.labf{background:radial-gradient(70% 60% at 100% 0%,color-mix(in srgb,var(--acc) 14%,transparent),transparent 70%),var(--con);border-radius:28px;padding:clamp(20px,3vw,32px);display:flex;flex-direction:column;gap:20px}
+.bar{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 12px;align-items:end}
+.bar b{font-weight:600;display:block}
+.bar small{display:block;color:var(--mute);font-size:14px}
+.bar .v{font-family:var(--disp);font-weight:700;font-size:30px;line-height:1;font-variant-numeric:tabular-nums;white-space:nowrap}
+.bar .tr{grid-column:1/-1;height:12px;border-radius:99px;background:color-mix(in srgb,var(--acc) 16%,transparent);overflow:hidden}
+.bar .tr i{display:block;height:100%;border-radius:99px;background:var(--acc)}
+.note{font-size:14px;color:var(--mute)}
+.flow{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
+.flow li{position:relative;padding:0 0 24px 36px}
+.flow li:last-child{padding-bottom:0}
+.flow li::before{content:"";position:absolute;left:2px;top:5px;width:18px;height:18px;border-radius:50%;background:var(--acc)}
+.flow li::after{content:"";position:absolute;left:10px;top:28px;bottom:4px;width:2px;border-radius:2px;background:color-mix(in srgb,var(--acc) 35%,transparent)}
+.flow li:last-child::after{display:none}
+.flow b{display:block;font-family:var(--disp);font-weight:600;font-size:19px}
+.flow small{display:block;color:var(--mute);font-size:15px}
+.chips li.b{padding:0;background:none}
+.tch{font:inherit;font-size:14px;color:inherit;cursor:pointer;min-height:34px;padding:4px 12px;border-radius:99px;border:1.5px solid color-mix(in srgb,var(--acc) 45%,transparent);background:color-mix(in srgb,var(--acc) 8%,var(--con));display:inline-flex;align-items:center;gap:6px;transition:background .15s}
+.tch::after{content:"";width:6px;height:6px;border-radius:50%;background:var(--acc)}
+.tch:hover{background:color-mix(in srgb,var(--acc) 22%,var(--con))}
+.ov{position:fixed;inset:0;z-index:30;background:color-mix(in srgb,#000 42%,transparent);display:grid;place-items:center;padding:max(16px,env(safe-area-inset-top,0px)) 16px max(16px,env(safe-area-inset-bottom,0px))}
+.ov[hidden]{display:none}
+.sh{background:var(--bg);color:var(--ink);border-radius:28px;max-width:540px;width:100%;max-height:80vh;overflow:auto;padding:24px;box-shadow:0 24px 60px rgba(0,0,0,.25)}
+.shh{display:flex;justify-content:space-between;align-items:start;gap:12px}
+.shh small{color:var(--mute);font-size:14px}
+.shh h3{font-size:28px;margin-top:2px}
+.x{width:44px;height:44px;border-radius:50%;border:0;background:var(--con);color:var(--ink);font-size:24px;line-height:1;cursor:pointer;flex:none}
+.pl{list-style:none;margin:18px 0 0;padding:0;display:flex;flex-direction:column;gap:10px}
+.pl a{display:block;text-decoration:none;padding:14px 16px;border-radius:18px;background:var(--con);border:1.5px solid transparent}
+.pl a:hover{border-color:var(--acc)}
+.pl .tg{display:block;font-size:13px;color:var(--orgt);font-weight:600}
+.pl b{display:block;font-weight:600}
+.pl span.r{display:block;color:var(--mute);font-size:15px}
+.flash{animation:fl 1.8s ease-out}
+@keyframes fl{0%,45%{box-shadow:0 0 0 4px var(--acc)}100%{box-shadow:0 0 0 0 transparent}}
+@media(max-width:600px){.ov{place-items:end center;padding:0}.sh{border-radius:28px 28px 0 0;max-height:85vh;padding-bottom:max(24px,env(safe-area-inset-bottom,0px))}}
+.now{background:var(--dk);color:#f1edfb;border-radius:clamp(28px,5vw,64px);margin-inline:clamp(0px,1.5vw,20px)}
+.now .lead{color:#b4abc9}
+.trio{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.item{background:#2a2240;border-radius:24px;padding:20px;padding-top:20px;display:flex;flex-direction:column;gap:10px}
+.item svg{width:100%;height:150px;color:#f1edfb;--bg:#2a2240;--acc:#b9a6ff}
+.pill{align-self:flex-start;font-size:13px;font-weight:600;padding:3px 10px;border-radius:99px;background:#433668;color:#d9cdff}
+.item p{color:#c3bad6;font-size:15px}
+
+.kit{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,64px)}
+.rows{display:flex;flex-direction:column}
+.row{display:grid;grid-template-columns:9.5em minmax(0,1fr);gap:12px;padding-block:14px;border-bottom:1px solid var(--line);align-items:baseline}
+.row:first-child{border-top:1px solid var(--line)}
+.row span{font-weight:700}
+.chips{display:flex;flex-wrap:wrap;gap:6px;list-style:none;margin:0;padding:0}
+.chips li{font-size:14px;padding:4px 11px;border-radius:99px;background:var(--con)}
+.sub{font-size:15px;font-weight:600;color:var(--mute);margin:0 0 10px}
+
+.cv{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px 24px;background:var(--con);border-radius:28px;padding:clamp(20px,3vw,32px)}
+.cv div{display:flex;flex-direction:column;gap:4px}
+.cv .lbl{font-size:14px;color:var(--mute)}
+.cl{list-style:none;margin:6px 0 0;padding:0;display:flex;flex-direction:column;gap:12px}
+.cl li{display:flex;flex-direction:column;gap:2px}
+.cl b{font-family:var(--disp);font-weight:600;font-size:17px;line-height:1.25}
+.cl span{font-size:14px;color:var(--mute)}
+
+footer{background:radial-gradient(50% 80% at 92% 100%,color-mix(in srgb,var(--acc) 22%,transparent),transparent 70%),var(--org);color:var(--on)}
+footer .in{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:24px}
+.mail{font-family:var(--disp);font-weight:700;font-size:clamp(22px,4vw,48px);letter-spacing:-.02em;overflow-wrap:anywhere;user-select:all}
+.fine{font-size:14px;margin-top:28px;display:flex;flex-wrap:wrap;gap:6px 20px}
+
+@media(max-width:1100px){.cv{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:900px){.lab{grid-template-columns:minmax(0,1fr)}.hgrid{grid-template-columns:minmax(0,1fr)}.fig{min-height:340px}.kit{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:760px){.trio,.cv{grid-template-columns:minmax(0,1fr)}nav ul a{padding:10px 8px;font-size:14px}}
+@media(max-width:600px){nav ul{gap:0}nav ul a{padding:10px 5px;font-size:13px}.lang button{min-width:36px}.fig{min-height:290px}.row{grid-template-columns:minmax(0,1fr);gap:6px}.mark{display:none}nav .in{justify-content:flex-start}}
+@media(prefers-reduced-motion:reduce){.flash{animation:none}.tch{transition:none}html{scroll-behavior:auto}.card,.card .pic svg,.btn{transition:none}}
+</style>
+</head>
+<body>
+<nav data-ia="nav"><div class="in">
+  <a class="mark" href="#inicio">AR</a>
+  <ul>
+    <li><a href="#proyectos" data-i="n1"></a></li>
+    <li><a href="#vla" data-i="n2"></a></li>
+    <li><a href="#ahora" data-i="n3"></a></li>
+    <li><a href="#herramientas" data-i="n4"></a></li>
+    <li><a href="#contacto" data-i="n5"></a></li>
+  </ul>
+  <div class="lang" role="group" aria-label="Idioma / Language"><button type="button" id="les" lang="es">ES</button><button type="button" id="len" lang="en">EN</button></div>
+</div></nav>
+
+<header class="hero band" id="inicio"><div class="in">
+  <h1>Alberto Ropero Vivas</h1>
+  <div class="hgrid">
+    <div class="fig" data-ia="fig">
+      <svg id="cell" role="img"></svg>
+      <div class="ro" aria-hidden="true"><b id="ly">Capa 22 / 22</b><span id="jt">J1 0,0° · J2 0,0°</span></div>
+    </div>
+    <div class="side">
+      <p class="role"><span data-i="role"></span><span class="en" lang="en" id="roleen">Robotics &amp; Industrial Automation Technician</span></p>
+      <p class="t" data-i="t1"></p>
+      <p class="t" data-i="t2"></p>
+      <div class="btns">
+        <a class="btn solid" href="#proyectos" data-i="b1"></a>
+        <a class="btn" href="#contacto" data-i="n5"></a>
+      </div>
+    </div>
+  </div>
+</div></header>
+<svg class="wave" viewBox="0 0 1440 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0H1440V22C1240 58 1010 62 760 38S300 4 0 34Z"/></svg>
+
+<section class="band" id="proyectos"><div class="in">
+  <div class="head">
+    <h2 data-i="n1"></h2>
+    <p class="lead" data-i="pl"></p>
+  </div>
+  <div class="grid" id="pj"></div>
+</div></section>
+
+<section class="band" id="vla"><div class="in lab">
+  <div class="labt">
+    <h2 data-i="vh"></h2>
+    <p class="lead" data-i="vl"></p>
+    <ul class="pts">
+      <li data-i="v1"></li>
+      <li data-i="v2"></li>
+      <li data-i="v3"></li>
+      <li data-i="v4"></li>
+    </ul>
+    <div id="vchips"></div>
+  </div>
+  <div class="labf">
+    <p class="sub" style="margin:0" data-i="fh"></p>
+    <ol class="flow">
+      <li><b data-i="f1"></b><small data-i="f1s"></small></li>
+      <li><b data-i="f2"></b><small data-i="f2s"></small></li>
+      <li><b data-i="f3"></b><small data-i="f3s"></small></li>
+      <li><b data-i="f4"></b><small data-i="f4s"></small></li>
+    </ol>
+  </div>
+</div></section>
+
+<section class="band now" id="ahora"><div class="in">
+  <div class="head">
+    <h2 data-i="ah"></h2>
+    <p class="lead" data-i="al"></p>
+  </div>
+  <div class="trio" id="nw"></div>
+</div></section>
+
+<section class="band" id="herramientas"><div class="in">
+  <div class="head"><h2 data-i="n4"></h2><p class="lead" data-i="hl"></p></div>
+  <div class="kit">
+    <div>
+      <p class="sub" data-i="fl"></p>
+      <div class="rows" id="fleet"></div>
+    </div>
+    <div id="soft"></div>
+  </div>
+  <div class="cv" style="margin-top:clamp(32px,4vw,56px)">
+    <div><small class="lbl" data-i="c1"></small><ul class="cl"><li><b data-i="c1h"></b><span>IES Antonio Machado, Alcalá de Henares · 2019–2021</span></li></ul></div>
+    <div><small class="lbl" data-i="c2"></small><ul class="cl"><li><b data-i="l1"></b><span data-i="l1s"></span></li><li><b data-i="l2"></b><span data-i="l2s"></span></li><li><b data-i="l3"></b><span data-i="l3s"></span></li></ul></div>
+    <div><small class="lbl" data-i="c3"></small><ul class="cl"><li><b data-i="k1"></b></li><li><b data-i="k2"></b></li><li><b data-i="k3"></b></li></ul></div>
+    <div><small class="lbl" data-i="c4"></small><ul class="cl"><li><b data-i="c4h"></b><span data-i="c4s"></span></li></ul></div>
+  </div>
+</div></section>
+
+<svg class="wave up" viewBox="0 0 1440 60" preserveAspectRatio="none" aria-hidden="true" style="margin-top:clamp(32px,5vw,72px)"><path d="M0 0H1440V22C1240 58 1010 62 760 38S300 4 0 34Z"/></svg>
+<footer class="band" id="contacto"><div class="in">
+  <div>
+    <h2 style="margin-bottom:14px" data-i="fo"></h2>
+    <p class="mail" id="mail">alberto.ropero8@gmail.com</p>
+  </div>
+  <div class="btns">
+    <button class="btn solid" id="copy" type="button" data-i="cp"></button>
+    <a class="btn" href="mailto:alberto.ropero8@gmail.com" data-i="wr"></a>
+  </div>
+</div>
+<div class="in fine"><span data-i="loc"></span><span>Alberto Ropero Vivas · 2026</span></div>
+</footer>
+
+<div class="ov" id="ov" hidden><div class="sh" role="dialog" aria-modal="true" aria-labelledby="sht"><div class="shh"><div><small data-i="tec"></small><h3 id="sht"></h3><small id="shn"></small></div><button class="x" id="shx" type="button" data-ia="close">×</button></div><ul class="pl" id="shl"></ul></div></div>
+
+<script>
+{
+let LG='es';
+const tr=x=>Array.isArray(x)?x[LG==='en'?1:0]:x;
+const I={
+n1:['Proyectos','Projects'],n2:['IA','AI'],n3:['Ahora','Now'],n4:['Herramientas','Tools'],n5:['Contacto','Contact'],
+nav:['Secciones','Sections'],fig:['Brazo robótico imprimiendo una pieza en hormigón capa a capa','Robotic arm printing a concrete piece layer by layer'],close:['Cerrar','Close'],
+role:['Técnico de Robótica y Automatización Industrial','Robotics & Industrial Automation Technician'],
+t1:['Integro, programo y piloto robots en proyectos de I+D: brazos industriales, robots móviles, cuadrúpedos y ROVs. Desde 2021 trabajo en un departamento de robótica e impresión 3D en Madrid.','I integrate, program and pilot robots in R&D projects: industrial arms, mobile robots, quadrupeds and ROVs. Since 2021 I have worked in a robotics and 3D printing department in Madrid.'],
+t2:['Ahora evalúo modelos VLA que guían robots con instrucciones en lenguaje natural, trabajo con Gaussian Splatting y desarrollo mis propias apps con IA.','I currently evaluate VLA models that guide robots with natural-language instructions, work with Gaussian Splatting and build my own apps with AI.'],
+b1:['Ver proyectos','See projects'],
+pl:['Proyectos de agosto de 2021 a hoy. Del montaje y la programación a la puesta en marcha y el pilotaje en campo.','Projects from August 2021 to today. From assembly and programming to commissioning and field operation.'],
+vh:['Robots que siguen instrucciones','Robots that follow instructions'],
+vl:['Banco de pruebas en simulación para evaluar modelos visión-lenguaje-acción (VLA), todo en local en un PC de escritorio. El robot recibe una orden en inglés, como «go to the red object», y la imagen de su cámara, y tiene que llegar al objeto pedido.','A simulation testbench to evaluate vision-language-action (VLA) models, running locally on a desktop PC. The robot receives an instruction in English, such as “go to the red object”, plus its camera image, and has to reach the requested object.'],
+v1:['Comparo varias arquitecturas de modelos VLA en las mismas escenas, con un modelo que no lee la instrucción como control para medir cuánto aporta el lenguaje.','I compare several VLA architectures on the same scenes, using a model that ignores the instruction as a control to measure what language adds.'],
+v2:['Pruebo el mismo modelo en robots distintos, uno de ruedas y un cuadrúpedo, sin reentrenarlo.','I test the same model on different robots, a wheeled one and a quadruped, without retraining it.'],
+v3:['Tareas de dificultad creciente: elegir por color y forma, comparar distancias y encadenar dos destinos.','Tasks of increasing difficulty: choosing by colour and shape, comparing distances and chaining two goals.'],
+v4:['Datos de un experto programado, aprendizaje por imitación, corrección con DAgger y evaluación reproducible.','Data from a scripted expert, imitation learning, DAgger corrections and reproducible evaluation.'],
+fh:['Cómo funciona','How it works'],
+f1:['Instrucción en lenguaje natural','Natural-language instruction'],f1s:['Por ejemplo, «go to the red object»','For example, “go to the red object”'],
+f2:['Cámara del robot','Robot camera'],f2s:['Lo único que ve el modelo','The only thing the model sees'],
+f3:['Modelo VLA','VLA model'],f3s:['Decide velocidad y giro varias veces por segundo','Decides speed and turn several times per second'],
+f4:['Robot en simulación','Simulated robot'],f4s:['De ruedas o cuadrúpedo, en MuJoCo','Wheeled or quadruped, in MuJoCo'],
+ah:['En qué estoy ahora',"What I'm working on"],
+al:['Además de los modelos VLA: entornos 3D para que naveguen los robots y mis propias herramientas.','Besides VLA models: 3D environments for robots to navigate, and my own tools.'],
+hl:['Toca una tecnología marcada para ver en qué proyectos la he usado.','Tap a highlighted technology to see the projects where I used it.'],
+fl:['Robots y equipos con los que he trabajado','Robots and equipment I have worked with'],
+c1:['Formación','Education'],c1h:['Técnico Superior en Automatización y Robótica Industrial','Higher Technician Diploma in Industrial Automation and Robotics'],
+c2:['Idiomas','Languages'],c2h:['Español nativo','Native Spanish'],
+c3:['Cursos · Adams Formación','Courses · Adams Formación'],c3h:['Gestión de proyectos de software','Software project management'],c3s:['También ciberseguridad (ingeniería social) y protección de datos e IA','Also cybersecurity (social engineering) and data protection & AI'],
+l1:['Español','Spanish'],l1s:['Nativo','Native'],l2:['Inglés','English'],l2s:['B2','B2'],l3:['Japonés','Japanese'],l3s:['A2.2','A2.2'],
+k1:['Gestión de proyectos de desarrollo de software','Software development project management'],k2:['Ciberseguridad: ingeniería social','Cybersecurity: social engineering'],k3:['Protección de datos e inteligencia artificial','Data protection and artificial intelligence'],
+c4:['Otros','Other'],c4h:['Carnet de conducir B','Driving licence (B)'],c4s:['Disponible en Madrid y alrededores','Available in Madrid and surrounding area'],
+fo:['Hablemos',"Let's talk"],cp:['Copiar email','Copy email'],wr:['Escribir','Write'],loc:['Madrid, España','Madrid, Spain'],tec:['Tecnología','Technology']
+};
+const P=[
+ {t:['Robótica móvil · Mobile robotics','Mobile robotics'],h:['Base robótica propia y robot de visitas','In-house robot base and tour-guide robot'],p:['Selección de componentes, montaje y puesta en marcha de una base con sensores lidar, motores y drivers, que evolucionó hasta un robot de visitas autónomo para un campus. Pruebas de navegación y resolución de errores con ROS 2, también en plataformas MiR, Clearpath y Robotnik.','Component selection, assembly and commissioning of a base with lidar sensors, motors and drivers, which evolved into an autonomous tour-guide robot for a campus. Navigation testing and troubleshooting with ROS 2, also on MiR, Clearpath and Robotnik platforms.'],d:'tour'},
+ {t:['Cuadrúpedos · Legged robots','Legged robots'],h:['Spot equipado para inspección','Spot equipped for inspection'],p:['Integración de un kit de cámaras e iluminación en un Spot de Boston Dynamics para inspección en entornos agresivos. Pilotaje y pruebas de cuadrúpedos Spot y Unitree.','Integration of a camera and lighting kit on a Boston Dynamics Spot for inspection in harsh environments. Piloting and testing of Spot and Unitree quadrupeds.'],d:'dog'},
+ {t:['Brazos robóticos · Robotic arms','Robotic arms'],h:['Impresión 3D en hormigón y pellets','3D printing in concrete and pellets'],p:['Hormigón con brazo ABB: programación en RAPID y trabajo con hormigones de fraguado rápido de CyBe y Lafarge. Pellets con brazo FANUC: diseño de piezas y trayectorias en Rhinoceros y Grasshopper. Tareas sencillas con cobots de Universal Robots.','Concrete with an ABB arm: RAPID programming and hands-on work with CyBe and Lafarge rapid-setting concretes. Pellets with a FANUC arm: part and toolpath design in Rhinoceros and Grasshopper. Simple tasks on Universal Robots cobots.'],d:'print'},
+ {t:['Gemelos digitales (digital twins)','Digital twins'],h:['Instalaciones industriales','Industrial facilities'],p:['Escaneado con Matterport y Leica y postprocesado de nubes de puntos para crear sus gemelos digitales (digital twins).','Scanning with Matterport and Leica and point cloud post-processing to build their digital twins.'],d:'twin'},
+ {t:['Robótica submarina · Subsea robotics','Subsea robotics'],h:['Pilotaje de ROV','ROV piloting'],p:['Pilotaje de BlueROV2 en inspecciones subacuáticas con QGroundControl y Cockpit, además de su montaje y mantenimiento.','Piloting a BlueROV2 in underwater inspections with QGroundControl and Cockpit, plus its assembly and maintenance.'],d:'rov'},
+ {t:['Taller · Digital fabrication','Digital fabrication'],h:['Fabricación digital','Workshop fabrication'],p:['CNC, corte láser, termoformado e impresión FDM con PLA, PETG, ABS y nylon.','CNC, laser cutting, thermoforming and FDM printing with PLA, PETG, ABS and nylon.'],d:'cnc'},
+ {t:['Realidad aumentada · Augmented reality','Augmented reality'],h:['Materioteca digital','Digital material library'],p:['Materiales de construcción, como maderas, vinilos o paneles acústicos, en 3D y 2D dentro de una app móvil de realidad aumentada. Carga de contenidos en el CMS y corrección de incidencias, modelos 3D generados con IA, un script que convierte las muestras 2D en modelos GLB, pruebas y seguimiento con el cliente.','Construction materials such as wood, vinyl or acoustic panels in 3D and 2D inside an augmented reality mobile app. Loading content into the CMS and fixing issues, AI-generated 3D models, a script that turns 2D samples into GLB models, testing and client follow-up.'],d:'mat',w:1}
+];
+const NW=[
+ {s:['Modelo navegable','Navigable model'],h:['Espacios reales en 3D con Gaussian Splatting','Real spaces in 3D with Gaussian Splatting'],p:['Reconstrucción de interiores a partir de fotos, como entorno para que el robot navegue, y de infraestructuras con fotos de dron georreferenciadas. COLMAP y Gaussian Splatting.','Reconstruction of indoor spaces from photos, as an environment for the robot to navigate, and of infrastructure from geotagged drone photos. COLMAP and Gaussian Splatting.'],d:'gs'},
+ {s:['Proyecto personal','Personal project'],h:['Apps para el día a día','Apps for everyday use'],p:['Desarrollo aplicaciones de uso diario con asistentes de programación por IA, del prototipo a la herramienta que uso cada día.','I build everyday apps with AI coding assistants, from prototype to a tool I use every day.'],d:'app'}
+];
+const F=[[['Brazos','Arms'],'ABB, FANUC, Universal Robots'],[['Móviles','Mobile'],'AMR, AGV, MiR, Clearpath, Robotnik'],[['Cuadrúpedos','Quadrupeds'],'Boston Dynamics Spot, Unitree'],[['Submarinos','Subsea'],'BlueROV2'],[['Sensores','Sensors'],'Lidar'],[['Escáneres 3D','3D scanners'],'Matterport, Leica']];
+const S=[[['Programación · Programming','Programming'],'Python, RAPID (ABB), C/C++ básico, ROS 2, Gazebo, Git y GitHub, Linux, CUDA'],[['IA y simulación · AI & robotics simulation','AI & robotics simulation'],'Modelos VLA, aprendizaje por imitación, LeRobot, PyTorch, MuJoCo, Gymnasium'],[['Diseño y fabricación · Toolpath planning & 3D printing','Toolpath planning & 3D printing'],'Rhinoceros, Grasshopper, CAD/CAE, PrusaSlicer, Cura'],[['Captura 3D · Point clouds & photogrammetry','3D capture: point clouds & photogrammetry'],'Nubes de puntos, COLMAP, Gaussian Splatting, SuperSplat, fotogrametría, Meshy, GLB'],[['Web, apps y gestión · Project & client management','Web, apps & project management'],'Realidad aumentada, Django, Seguimiento con cliente'],[['Teleoperación · Teleoperation','Teleoperation'],'QGroundControl, Mission Planner, Cockpit']];
+const CL={'Nubes de puntos':'Point clouds','fotogrametría':'Photogrammetry','Modelos VLA':'VLA models','aprendizaje por imitación':'Imitation learning','Realidad aumentada':'Augmented reality','Seguimiento con cliente':'Client management','C/C++ básico':'C/C++ (basic)','Git y GitHub':'Git and GitHub'};
+const lab=x=>LG==='en'&&CL[x]?CL[x]:x;
+const T={
+'ABB':[['print','Programación en RAPID y trabajo con hormigones de fraguado rápido','RAPID programming and work with rapid-setting concretes']],
+'RAPID (ABB)':[['print','Tareas sencillas de programación del brazo ABB','Simple programming tasks on the ABB arm']],
+'FANUC':[['print','Impresión de piezas de gran formato con extrusión de pellets','Large-format printing with pellet extrusion']],
+'Universal Robots':[['print','Programación de tareas sencillas con cobots UR','Simple tasks on UR cobots']],
+'AMR':[['tour','Base robótica propia y plataformas MiR, Clearpath y Robotnik','In-house robot base and MiR, Clearpath and Robotnik platforms']],
+'AGV':[['tour','Navegación de robots móviles','Mobile robot navigation']],
+'MiR':[['tour','Resolución de errores de navegación en oficinas','Navigation troubleshooting in an office']],
+'Clearpath':[['tour','Trabajo puntual en proyectos de robótica móvil','Occasional work on mobile robotics projects']],
+'Robotnik':[['tour','Trabajo puntual en proyectos de robótica móvil','Occasional work on mobile robotics projects']],
+'ROS 2':[['tour','Navegación y resolución de errores de la base propia y de plataformas AMR','Navigation and troubleshooting on the in-house base and AMR platforms']],
+'Lidar':[['tour','Sensores de la base robótica propia','Sensors on the in-house robot base']],
+'Boston Dynamics Spot':[['dog','Integración de cámaras e iluminación, pilotaje y pruebas','Camera and lighting integration, piloting and testing']],
+'Unitree':[['dog','Pilotaje y pruebas de cuadrúpedos','Quadruped piloting and testing'],['vla','Cuadrúpedo simulado guiado por un modelo VLA','Simulated quadruped guided by a VLA model']],
+'BlueROV2':[['rov','Montaje, mantenimiento y pilotaje en inspecciones subacuáticas','Assembly, maintenance and piloting in underwater inspections']],
+'QGroundControl':[['rov','Control y pilotaje del ROV','ROV control and piloting']],
+'Cockpit':[['rov','Control y pilotaje del ROV','ROV control and piloting']],
+'Mission Planner':[['rov','Configuración y pilotaje del vehículo','Vehicle setup and piloting']],
+'Matterport':[['twin','Escaneado de instalaciones para gemelos digitales','Scanning facilities for digital twins']],
+'Leica':[['twin','Escaneado láser de alta precisión','High-precision laser scanning']],
+'Nubes de puntos':[['twin','Postprocesado de los escaneos','Scan post-processing'],['gs','Nube de puntos de partida para la reconstrucción','Initial point cloud for the reconstruction']],
+'Python':[['vla','Entorno de simulación, entrenamiento y evaluación de modelos','Simulation environment, model training and evaluation'],['gs','Entrenamiento de los modelos 3D','Training the 3D models'],['app','Desarrollo de mis propias apps','Building my own apps']],
+'Git y GitHub':[['tour','Control de versiones en robótica móvil','Version control in mobile robotics'],['vla','Control de versiones del banco de pruebas','Version control for the testbench']],
+'Linux':[['gs','Entorno de reconstrucción en Ubuntu y WSL2','Reconstruction environment on Ubuntu and WSL2']],
+'CUDA':[['vla','Entrenamiento de modelos en GPU','GPU model training'],['gs','COLMAP y Gaussian Splatting acelerados por GPU','GPU-accelerated COLMAP and Gaussian Splatting']],
+'Imitation learning':[['vla','Aprendizaje por imitación a partir de demostraciones de un experto programado','Imitation learning from scripted expert demonstrations']],
+'Autonomous navigation':[['vla','Navegación autónoma guiada por instrucciones en lenguaje natural','Autonomous navigation guided by natural-language instructions'],['tour','Pruebas de navegación autónoma del robot de visitas','Autonomous navigation tests of the tour-guide robot']],
+'Modelos VLA':[['vla','Comparación de varias arquitecturas en navegación por instrucciones','Comparison of several architectures for instruction-following navigation']],
+'aprendizaje por imitación':[['vla','Entrenamiento a partir de demostraciones de un experto programado','Training from scripted expert demonstrations']],
+'LeRobot':[['vla','Entrenamiento y evaluación de los modelos','Model training and evaluation']],
+'PyTorch':[['vla','Entrenamiento de modelos en GPU','GPU model training'],['gs','Entrenamiento de Gaussian Splatting','Gaussian Splatting training']],
+'MuJoCo':[['vla','Simulación de un robot de ruedas y un cuadrúpedo','Simulation of a wheeled robot and a quadruped']],
+'Gymnasium':[['vla','Entorno de la tarea, observaciones y métricas','Task environment, observations and metrics']],
+'Evo-1':[['vla','Uno de los modelos VLA comparados','One of the VLA models compared']],
+'SmolVLA':[['vla','Uno de los modelos VLA comparados','One of the VLA models compared']],
+'ACT':[['vla','Modelo sin lenguaje usado como control','Language-free model used as a control']],
+'DAgger':[['vla','Corrección del modelo con anotaciones del experto','Model correction with expert annotations']],
+'ONNX':[['vla','Controlador de locomoción del cuadrúpedo','Quadruped locomotion controller']],
+'Rhinoceros':[['print','Diseño de piezas y trayectorias para la impresión con pellets','Part and toolpath design for pellet printing']],
+'Grasshopper':[['print','Diseño paramétrico de trayectorias para la impresión con pellets','Parametric toolpath design for pellet printing']],
+'PrusaSlicer':[['cnc','Laminado para impresión FDM','Slicing for FDM printing']],
+'Cura':[['cnc','Laminado para impresión FDM','Slicing for FDM printing']],
+'COLMAP':[['gs','Posiciones de cámara y nube de puntos a partir de fotos','Camera poses and point cloud from photos']],
+'Gaussian Splatting':[['gs','Reconstrucción 3D fotorrealista de interiores e infraestructuras','Photorealistic 3D reconstruction of interiors and infrastructure']],
+'SuperSplat':[['gs','Visualización y revisión de los modelos 3D','Viewing and reviewing the 3D models']],
+'fotogrametría':[['gs','Captura de interiores y de infraestructuras con dron','Capturing interiors, and infrastructure by drone']],
+'Meshy':[['mat','Generación de modelos 3D de materiales con IA','AI generation of 3D material models']],
+'GLB':[['mat','Script que convierte imágenes PNG sin fondo en modelos GLB','Script that turns background-free PNG images into GLB models']],
+'Django':[['mat','Carga de contenidos y modelos 3D, y corrección de iconos de la experiencia AR desde el administrador','Loading content and 3D models, and fixing AR icons from the admin']],
+'Realidad aumentada':[['mat','Contenidos 3D y 2D para la experiencia AR','3D and 2D content for the AR experience']],
+'Seguimiento con cliente':[['mat','Seguimiento del proyecto con el cliente','Project follow-up with the client']]
+};
+const VC='Imitation learning, Autonomous navigation, MuJoCo, LeRobot, PyTorch, Gymnasium, Evo-1, SmolVLA, ACT, DAgger, ONNX';
+const PI=()=>{const o={vla:[I.vh,['IA aplicada a robots','AI for robotics']]};P.forEach(x=>o[x.d]=[x.h,x.t]);NW.forEach(x=>o[x.d]=[x.h,x.s]);return o};
+let seed=7;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
+const D={
+amr:()=>`<path class="s" d="M14 128H186" stroke-dasharray="2 8"/><path class="c" d="M100 34c20 0 28 10 28 30v36H72V64c0-20 8-30 28-30Z"/>${[84,97,110].map(x=>`<rect class="o" x="${x}" y="46" width="7" height="46" rx="3.5"/>`).join('')}<ellipse class="k" cx="100" cy="34" rx="22" ry="7"/><rect class="k" x="56" y="98" width="88" height="20" rx="10"/><circle class="c" cx="74" cy="120" r="6"/><circle class="c" cx="126" cy="120" r="6"/><path class="s" d="M150 108c10-8 18-8 26-2" stroke-dasharray="3 5"/>`,
+dog:()=>`<path class="oc" d="M170 54 200 36V86L170 64Z"/><path class="s" d="M14 126H186"/><path class="s" d="M80 74Q64 98 80 124M138 74Q156 98 138 124" opacity=".4"/><path class="c" d="M60 64c0-12 12-16 44-16s44 4 44 16-10 14-44 14-44-2-44-14Z"/><path class="s" d="M72 74Q54 98 72 124M130 74Q150 98 130 124"/><rect class="k" x="146" y="47" width="26" height="20" rx="10"/><circle class="o" cx="166" cy="57" r="4"/><rect class="k" x="86" y="41" width="36" height="9" rx="4.5"/>`,
+print:()=>{let s='<path class="s" d="M16 126H184"/>';for(let i=0;i<12;i++){const w=34+16*Math.cos(i/11*Math.PI*1.4),c=104+5*Math.sin(i/11*Math.PI);s+=`<rect x="${c-w}" y="${118-i*8}" width="${2*w}" height="7" rx="3.5" class="c" style="stroke-width:1.5"/>`}return s+`<path class="s" d="M8 6Q40 30 62 22T124 14" style="stroke-width:9"/><rect class="k" x="116" y="10" width="14" height="10" rx="2"/><path class="k" d="M118 20h10l-5 10z"/><circle class="o" cx="60" cy="22" r="5"/>`},
+twin:()=>{seed=11;const seg=[[40,124,40,40],[70,124,70,40],[40,40,70,40],[40,70,70,70],[40,124,70,70],[70,124,40,70],[40,70,70,40],[100,124,100,74],[100,74,160,74],[160,74,160,124],[110,74,110,58],[150,74,150,58],[110,58,150,58],[24,124,182,124]];let s='';seg.forEach(([a,b,c,d])=>{const n=Math.hypot(c-a,d-b)/3;for(let i=0;i<n;i++){const t=rnd();s+=`<circle class="${rnd()<.12?'o':'k'}" cx="${(a+(c-a)*t+(rnd()-.5)*3).toFixed(1)}" cy="${(b+(d-b)*t+(rnd()-.5)*3).toFixed(1)}" r="1.4"/>`}});return s+`<path class="s" d="M176 124 182 100 188 124M182 100V92"/><rect class="k" x="176" y="84" width="12" height="9" rx="2"/>`},
+rov:()=>`<path class="s" d="M12 22q12-8 24 0t24 0 24 0 24 0 24 0 24 0 24 0" opacity=".5"/><path class="oc" d="M150 82 196 120H140Z"/><rect class="o" x="60" y="42" width="84" height="16" rx="8"/><rect class="c" x="56" y="56" width="92" height="40" rx="18"/><circle class="k" cx="148" cy="76" r="9"/><circle class="c" cx="72" cy="96" r="8"/><circle class="c" cx="132" cy="96" r="8"/><circle class="s" cx="40" cy="60" r="4"/><circle class="s" cx="30" cy="44" r="3"/><circle class="s" cx="38" cy="30" r="2"/>`,
+cnc:()=>`<rect class="k" x="26" y="112" width="148" height="10" rx="5"/><rect class="c" x="46" y="100" width="108" height="12" rx="6"/><rect class="k" x="34" y="28" width="12" height="84" rx="6"/><rect class="k" x="154" y="28" width="12" height="84" rx="6"/><rect class="c" x="34" y="24" width="132" height="16" rx="8"/><rect class="o" x="91" y="40" width="22" height="34" rx="10"/><path class="s" d="M102 74v18"/><path class="s" d="M84 98l-6-6m42 6 6-6m-30-4-4-6" stroke-dasharray="2 4"/>`,
+tour:()=>`<path class="s" d="M14 120C50 120 46 84 84 84S120 116 150 104 176 60 188 56" stroke-dasharray="3 6"/>${[[14,120],[84,84],[150,104],[188,56]].map(([x,y])=>`<circle class="o" cx="${x}" cy="${y}" r="5"/>`).join('')}<path class="c" d="M100 30c14 0 20 8 20 22v30H80V52c0-14 6-22 20-22Z"/><circle class="k" cx="100" cy="48" r="7"/><rect class="k" x="76" y="80" width="48" height="14" rx="7"/>`,
+app:()=>`<rect class="c" x="70" y="12" width="60" height="116" rx="16"/>${[[80,30],[104,30],[80,54],[104,54],[80,78],[104,78]].map(([x,y],i)=>`<rect class="${i==1||i==4?'o':'k'}" x="${x}" y="${y}" width="16" height="16" rx="6" opacity="${i==1||i==4?1:.75}"/>`).join('')}<rect class="k" x="90" y="110" width="20" height="5" rx="2.5"/><path class="s" d="M140 40c14 4 22 12 26 26M44 100c-10-4-16-12-18-24" stroke-dasharray="3 6"/>`,
+mat:()=>`<g transform="rotate(-10 60 76)"><rect class="c" x="22" y="40" width="70" height="70" rx="12"/><path class="s" d="M32 56c14-4 30 4 50-2M32 72c16-6 32 2 50-4M32 88c14-2 28 6 50 0" style="stroke-width:1.6"/></g><g transform="rotate(6 104 70)"><rect class="c" x="70" y="34" width="70" height="70" rx="12"/>${[0,1,2,3].map(r=>[0,1,2,3].map(c=>`<circle class="k" cx="${84+c*14}" cy="${48+r*14}" r="3"/>`).join('')).join('')}</g><path class="c" d="M150 54l26 14v28l-26 14-26-14V68Z"/><path class="o" d="M150 54l26 14-26 14-26-14Z"/><path class="s" d="M150 82v28" style="stroke-width:2"/>`,
+own:()=>`<rect class="c" x="40" y="54" width="120" height="44" rx="22" stroke-dasharray="6 5"/><circle class="c" cx="66" cy="108" r="14"/><circle class="c" cx="134" cy="108" r="14"/><path class="s" d="M100 54V28"/><circle class="o" cx="100" cy="22" r="9"/><path class="s" d="M70 76h20m20 0h20" stroke-dasharray="3 5"/>`,
+vla:()=>`<rect class="c" x="10" y="52" width="44" height="34" rx="14"/><circle class="o" cx="32" cy="69" r="9"/><path class="s" d="M60 69h14m-5-5 5 5-5 5"/><path class="c" d="M80 50h48a6 6 0 0 1 6 6v22a6 6 0 0 1-6 6h-30l-10 10v-10h-8a6 6 0 0 1-6-6V56a6 6 0 0 1 6-6Z"/><path class="s" d="M90 62h34M90 72h22"/><path class="s" d="M140 69h14m-5-5 5 5-5 5"/><path class="s" d="M162 96c10-8 10-28 26-34" stroke-dasharray="4 5"/><path class="o" d="M182 56l10 4-8 8z"/>`,
+gs:()=>{seed=29;let s='';for(let i=0;i<70;i++){const a=rnd()*6.283,r=Math.sqrt(rnd())*46,x=100+Math.cos(a)*r*1.5,y=76+Math.sin(a)*r*.8;s+=`<ellipse cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" rx="${(4+rnd()*14).toFixed(1)}" ry="${(2+rnd()*5).toFixed(1)}" transform="rotate(${(rnd()*180).toFixed(0)} ${x.toFixed(1)} ${y.toFixed(1)})" fill="${rnd()<.35?'var(--org)':'currentColor'}" opacity="${(.15+rnd()*.35).toFixed(2)}"/>`}return s}
+};
+const svg=(k,label)=>`<svg viewBox="0 0 200 140" role="img" aria-label="${label}">${D[k]()}</svg>`;
+const chips=s=>`<ul class="chips">${s.split(', ').map(x=>T[x]?`<li class="b"><button class="tch" type="button" data-t="${x}">${lab(x)}</button></li>`:`<li>${lab(x)}</li>`).join('')}</ul>`;
+const $=id=>document.getElementById(id);
+const ov=$('ov');let back=null;
+const close=()=>{ov.hidden=true;document.body.style.overflow='';if(back)back.focus()};
+const render=()=>{
+document.documentElement.lang=LG;
+document.querySelectorAll('[data-i]').forEach(e=>{e.textContent=tr(I[e.dataset.i])});
+document.querySelectorAll('[data-ia]').forEach(e=>{e.setAttribute('aria-label',tr(I[e.dataset.ia]))});
+$('roleen').hidden=LG==='en';
+$('les').setAttribute('aria-pressed',LG==='es');$('len').setAttribute('aria-pressed',LG==='en');
+$('pj').innerHTML=P.map(o=>`<article class="card${o.w?' wide':''}" id="p-${o.d}"><div class="pic">${svg(o.d,tr(o.h))}</div><div class="tx"><span class="tag">${tr(o.t)}</span><h3>${tr(o.h)}</h3><p>${tr(o.p)}</p></div></article>`).join('');
+$('nw').innerHTML=NW.map(o=>`<div class="item" id="p-${o.d}">${svg(o.d,tr(o.h))}<span class="pill">${tr(o.s)}</span><h3>${tr(o.h)}</h3><p>${tr(o.p)}</p></div>`).join('');
+$('vchips').innerHTML=chips(VC);
+$('fleet').innerHTML=F.map(([a,b])=>`<div class="row"><span>${tr(a)}</span>${chips(b)}</div>`).join('');
+$('soft').innerHTML=S.map(([a,b])=>`<div style="margin-bottom:22px"><p class="sub">${tr(a)}</p>${chips(b)}</div>`).join('');
+if(typeof draw==='function')draw();
+};
+const setLang=l=>{LG=l;try{localStorage.setItem('lang',l)}catch(e){}if(!ov.hidden){back=null;close()}render()};
+const open=(t,el)=>{back=el;const L=T[t],pi=PI(),n=L.length;$('sht').textContent=lab(t);$('shn').textContent=LG==='en'?(n===1?'Used in 1 project':`Used in ${n} projects`):(n===1?'Aparece en 1 proyecto':`Aparece en ${n} proyectos`);
+$('shl').innerHTML=L.map(([k,es,en])=>{const id=k==='vla'?'vla':'p-'+k;const area=tr(pi[k][1]).split(' · ')[0];return`<li><a href="#${id}" data-id="${id}"><span class="tg">${area}</span><b>${tr(pi[k][0])}</b><span class="r">${LG==='en'?en:es}</span></a></li>`}).join('');
+ov.hidden=false;document.body.style.overflow='hidden';$('shx').focus()};
+document.addEventListener('click',e=>{const b=e.target.closest('.tch');if(b){open(b.dataset.t,b);return}
+const a=e.target.closest('.pl a');if(a){back=null;close();const t=$(a.dataset.id);if(t){t.classList.remove('flash');void t.offsetWidth;t.classList.add('flash')}return}
+if(e.target===ov)close()});
+$('shx').addEventListener('click',close);
+$('les').addEventListener('click',()=>setLang('es'));$('len').addEventListener('click',()=>setLang('en'));
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!ov.hidden)close()});
+const btn=$('copy');
+btn.addEventListener('click',()=>{const t=$('mail').textContent;const sel=()=>{const r=document.createRange();r.selectNodeContents($('mail'));const s=getSelection();s.removeAllRanges();s.addRange(r);btn.textContent=LG==='en'?'Selected':'Seleccionado'};try{navigator.clipboard.writeText(t).then(()=>{btn.textContent=LG==='en'?'Copied':'Copiado';setTimeout(()=>btn.textContent=tr(I.cp),1800)},sel)}catch(e){sel()}});
+const h=location.hash.slice(1);let saved=null;try{saved=localStorage.getItem('lang')}catch(e){}
+LG=h==='en'||h==='es'?h:(saved==='en'||saved==='es'?saved:((navigator.language||'es').toLowerCase().startsWith('es')?'es':'en'));
+window.addEventListener('hashchange',()=>{const x=location.hash.slice(1);if(x==='en'||x==='es')setLang(x)});
+var draw;
+const cell=document.getElementById('cell'),ly=document.getElementById('ly'),jt=document.getElementById('jt');
+const N=22;let W=0,H=0,G=null,p=N,last=0,run=false;
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const geom=()=>{W=cell.clientWidth;H=cell.clientHeight;const L=Math.max(70,Math.min((H-34)/1.6,W/2.1));const floor=H-22;const sx=Math.max(0.25*L,(W-1.85*L)/2+0.3*L);G={L,floor,sx,sy:floor-0.35*L,pcx:sx+0.95*L,hw:0.6*L,ph:0.55*L,nz:0.28*L}};
+const layer=i=>{const t=i/(N-1),w=G.hw*(0.7+0.3*Math.cos(t*Math.PI*1.4)),c=G.pcx+G.hw*0.1*Math.sin(t*Math.PI);return[c-w,c+w]};
+const deg=r=>{const v=(r*180/Math.PI).toFixed(1).replace('-','−');return LG==='en'?v:v.replace('.',',')};
+draw=()=>{if(!G||W<10)return;const{L,floor,sx,sy}=G,lt=G.ph/N,k=Math.min(N,Math.floor(p)),fr=Math.min(1,p-Math.floor(p));
+let s=`<rect x="0" y="${floor-8}" width="${W}" height="${H-floor+8}" rx="${(H-floor+8)/2}" fill="var(--floor)"/><ellipse cx="${G.pcx}" cy="${floor+2}" rx="${G.hw*1.15}" ry="5" fill="#000" opacity=".14"/><ellipse cx="${sx}" cy="${floor+2}" rx="${0.3*L}" ry="5" fill="#000" opacity=".14"/>`;
+for(let i=0;i<k;i++){const[a,b]=layer(i);s+=`<rect class="bead" x="${a}" y="${floor-(i+1)*lt}" width="${b-a}" height="${lt*.94}" rx="${lt*.47}"/>`}
+let tx,ty;if(k<N){const[a,b]=layer(k),dir=k%2?-1:1,x0=dir>0?a:b;tx=x0+dir*(b-a)*fr;ty=floor-(k+1)*lt;const l=Math.min(x0,tx),r=Math.max(x0,tx);if(r-l>1)s+=`<rect class="bead now" x="${l}" y="${ty}" width="${r-l}" height="${lt*.94}" rx="${lt*.47}"/>`}else{const[a,b]=layer(N-1);tx=(a+b)/2;ty=floor-N*lt-lt*3}
+const wx=tx,wy=ty-G.nz;let dx=wx-sx,dy=wy-sy;const d=Math.min(Math.hypot(dx,dy),2*L*.995),an=Math.atan2(dy,dx),be=Math.acos(d/(2*L)),t1=an-be,ex=sx+L*Math.cos(t1),ey=sy+L*Math.sin(t1),hx=sx+2*L*Math.cos(an)*(d/(2*L)),hy=sy+2*L*Math.sin(an)*(d/(2*L));
+const pw=0.36*L,lw=0.15*L;
+s+=`<path class="ped" d="M${sx-pw/2} ${floor}C${sx-pw*.5} ${sy+.2*L} ${sx-pw*.4} ${sy} ${sx} ${sy}S${sx+pw*.5} ${sy+.2*L} ${sx+pw/2} ${floor}Z"/><path class="pds" d="M${sx+pw*.12} ${floor}C${sx+pw*.18} ${sy+.25*L} ${sx+pw*.2} ${sy+.05*L} ${sx+pw*.12} ${sy+.01*L}C${sx+pw*.42} ${sy+.06*L} ${sx+pw*.5} ${sy+.2*L} ${sx+pw/2} ${floor}Z"/>`;
+const link=(x1,y1,x2,y2,w)=>`<line class="lk" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke-width="${w}"/><line class="ls" x1="${x1}" y1="${y1+w*.22}" x2="${x2}" y2="${y2+w*.22}" stroke-width="${w*.45}"/><line class="lh" x1="${x1}" y1="${y1-w*.28}" x2="${x2}" y2="${y2-w*.28}" stroke-width="${w*.2}"/>`;
+s+=link(sx,sy,ex,ey,lw)+link(ex,ey,hx,hy,lw*.8);
+s+=`<rect class="jt" x="${hx-lw*.22}" y="${hy}" width="${lw*.44}" height="${G.nz*.72}" rx="${lw*.08}"/><path class="jt" d="M${hx-lw*.22} ${hy+G.nz*.72}H${hx+lw*.22}L${hx} ${hy+G.nz}Z"/>`;
+[[sx,sy,.62],[ex,ey,.5],[hx,hy,.38]].forEach(([x,y,r])=>{s+=`<circle class="jt" cx="${x}" cy="${y}" r="${lw*r}"/><circle class="ji" cx="${x}" cy="${y}" r="${lw*r*.38}"/>`});
+cell.innerHTML=s;ly.textContent=`${LG==='en'?'Layer':'Capa'} ${Math.min(N,k+(k<N?1:0))} / ${N}`;jt.textContent=`J1 ${deg(-t1)}° · J2 ${deg(2*be)}°`};
+const tick=ts=>{if(!run)return;const dt=Math.min(.05,(ts-(last||ts))/1000);last=ts;p+=dt*1.15;if(p>N+2.5)p=0;draw();requestAnimationFrame(tick)};
+const ro=new ResizeObserver(()=>{geom();draw()});ro.observe(cell);
+if(!still){p=9.4;const io=new IntersectionObserver(es=>{const v=es[0].isIntersecting;if(v&&!run){run=true;last=0;requestAnimationFrame(tick)}else if(!v)run=false});io.observe(cell)}
+render();
+}
+</script>
+</body>
+</html>
