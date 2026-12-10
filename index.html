@@ -99,8 +99,8 @@ nav ul{flex:1 1 auto;justify-content:flex-end;min-width:0}
 .card .tx p{color:var(--mute);font-size:15px}
 .card.wide{grid-column:1/-1;flex-direction:row}
 .card.wide .pic{flex:0 0 38%;aspect-ratio:auto;min-height:220px;margin:8px 0 8px 8px}
-.card.wide .tx{justify-content:center;padding:24px 32px;max-width:60ch}
-@media(max-width:600px){.card.wide{flex-direction:column}.card.wide .pic{aspect-ratio:10/7;min-height:0;margin:8px 8px 0}.card.wide .tx{padding:18px 20px 22px}}
+.card.wide .tx{justify-content:center;padding:24px 32px;max-width:60ch}.card.wide.rev{flex-direction:row-reverse}.card.wide.rev .pic{margin:8px 8px 8px 0}
+@media(max-width:600px){.card.wide,.card.wide.rev{flex-direction:column}.card.wide .pic,.card.wide.rev .pic{aspect-ratio:10/7;min-height:0;margin:8px 8px 0}.card.wide .tx{padding:18px 20px 22px}}
 .k{fill:currentColor}.s{fill:none;stroke:currentColor;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}.c{fill:var(--bg);stroke:currentColor;stroke-width:2.5}.o{fill:var(--acc)}.oc{fill:var(--acc);opacity:.22}
 
 .lab{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:start}
@@ -161,7 +161,7 @@ nav ul{flex:1 1 auto;justify-content:flex-end;min-width:0}
 .chips li{font-size:14px;padding:4px 11px;border-radius:99px;background:var(--con)}
 .sub{font-size:15px;font-weight:600;color:var(--mute);margin:0 0 10px}
 
-.cv{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px 24px;background:var(--con);border-radius:28px;padding:clamp(20px,3vw,32px)}
+.cv{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr) minmax(0,1fr);gap:28px 24px;background:var(--con);border-radius:28px;padding:clamp(20px,3vw,32px)}
 .cv div{display:flex;flex-direction:column;gap:4px}
 .cv .lbl{font-size:14px;color:var(--mute)}
 .cl{list-style:none;margin:6px 0 0;padding:0;display:flex;flex-direction:column;gap:12px}
@@ -174,7 +174,7 @@ footer .in{display:flex;flex-wrap:wrap;justify-content:space-between;align-items
 .mail{font-family:var(--disp);font-weight:700;font-size:clamp(22px,4vw,48px);letter-spacing:-.02em;overflow-wrap:anywhere;user-select:all}
 .fine{font-size:14px;margin-top:28px;display:flex;flex-wrap:wrap;gap:6px 20px}
 
-@media(max-width:1100px){.cv{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:1100px){.cv{grid-template-columns:repeat(2,minmax(0,1fr))}.cv .ed{grid-column:1/-1}}
 @media(max-width:900px){.lab{grid-template-columns:minmax(0,1fr)}.hgrid{grid-template-columns:minmax(0,1fr)}.fig{min-height:340px}.kit{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:760px){.trio,.cv{grid-template-columns:minmax(0,1fr)}nav ul a{padding:10px 8px;font-size:14px}}
 @media(max-width:600px){nav{padding-block:8px}nav .in{flex-wrap:wrap;gap:6px 12px}.mark{width:36px;height:36px;font-size:16px}nav ul{order:2;flex:1 0 100%;justify-content:space-between;gap:0;scrollbar-width:none}nav ul::-webkit-scrollbar{display:none}nav ul li{flex:none}nav ul a{padding:8px 5px;font-size:14px}.lang{margin-left:auto}.lang button{min-width:36px;min-height:32px}.fig{min-height:290px}.row{grid-template-columns:minmax(0,1fr);gap:6px}}
@@ -187,8 +187,6 @@ footer .in{display:flex;flex-wrap:wrap;justify-content:space-between;align-items
   <a class="mark" href="#inicio">AR</a>
   <ul>
     <li><a href="#proyectos" data-i="n1"></a></li>
-    <li><a href="#vla" data-i="n2"></a></li>
-    <li><a href="#ahora" data-i="n3"></a></li>
     <li><a href="#herramientas" data-i="n4"></a></li>
     <li><a href="#contacto" data-i="n5"></a></li>
   </ul>
@@ -205,7 +203,6 @@ footer .in{display:flex;flex-wrap:wrap;justify-content:space-between;align-items
     <div class="side">
       <p class="role"><span data-i="role"></span><span class="en" lang="en" id="roleen">Robotics &amp; Industrial Automation Technician</span></p>
       <p class="t" data-i="t1"></p>
-      <p class="t" data-i="t2"></p>
       <div class="btns">
         <a class="btn solid" href="#proyectos" data-i="b1"></a>
         <a class="btn" href="#contacto" data-i="n5"></a>
@@ -218,40 +215,8 @@ footer .in{display:flex;flex-wrap:wrap;justify-content:space-between;align-items
 <section class="band" id="proyectos"><div class="in">
   <div class="head">
     <h2 data-i="n1"></h2>
-    <p class="lead" data-i="pl"></p>
   </div>
   <div class="grid" id="pj"></div>
-</div></section>
-
-<section class="band" id="vla"><div class="in lab">
-  <div class="labt">
-    <h2 data-i="vh"></h2>
-    <p class="lead" data-i="vl"></p>
-    <ul class="pts">
-      <li data-i="v1"></li>
-      <li data-i="v2"></li>
-      <li data-i="v3"></li>
-      <li data-i="v4"></li>
-    </ul>
-    <div id="vchips"></div>
-  </div>
-  <div class="labf">
-    <p class="sub" style="margin:0" data-i="fh"></p>
-    <ol class="flow">
-      <li><b data-i="f1"></b><small data-i="f1s"></small></li>
-      <li><b data-i="f2"></b><small data-i="f2s"></small></li>
-      <li><b data-i="f3"></b><small data-i="f3s"></small></li>
-      <li><b data-i="f4"></b><small data-i="f4s"></small></li>
-    </ol>
-  </div>
-</div></section>
-
-<section class="band now" id="ahora"><div class="in">
-  <div class="head">
-    <h2 data-i="ah"></h2>
-    <p class="lead" data-i="al"></p>
-  </div>
-  <div class="trio" id="nw"></div>
 </div></section>
 
 <section class="band" id="herramientas"><div class="in">
@@ -264,9 +229,8 @@ footer .in{display:flex;flex-wrap:wrap;justify-content:space-between;align-items
     <div id="soft"></div>
   </div>
   <div class="cv" style="margin-top:clamp(32px,4vw,56px)">
-    <div><small class="lbl" data-i="c1"></small><ul class="cl"><li><b data-i="c1h"></b><span>IES Antonio Machado, Alcalá de Henares · 2019–2021</span></li></ul></div>
+    <div class="ed"><small class="lbl" data-i="c1"></small><ul class="cl"><li><b data-i="c1h"></b><span>IES Antonio Machado, Alcalá de Henares · 2019–2021</span></li><li><b data-i="k1"></b><span data-i="ks"></span></li><li><b data-i="k2"></b><span data-i="ks"></span></li><li><b data-i="k3"></b><span data-i="ks"></span></li></ul></div>
     <div><small class="lbl" data-i="c2"></small><ul class="cl"><li><b data-i="l1"></b><span data-i="l1s"></span></li><li><b data-i="l2"></b><span data-i="l2s"></span></li><li><b data-i="l3"></b><span data-i="l3s"></span></li></ul></div>
-    <div><small class="lbl" data-i="c3"></small><ul class="cl"><li><b data-i="k1"></b></li><li><b data-i="k2"></b></li><li><b data-i="k3"></b></li></ul></div>
     <div><small class="lbl" data-i="c4"></small><ul class="cl"><li><b data-i="c4h"></b><span data-i="c4s"></span></li></ul></div>
   </div>
 </div></section>
@@ -293,52 +257,50 @@ footer .in{display:flex;flex-wrap:wrap;justify-content:space-between;align-items
 let LG='es';
 const tr=x=>Array.isArray(x)?x[LG==='en'?1:0]:x;
 const I={
-n1:['Proyectos','Projects'],n2:['IA','AI'],n3:['Ahora','Now'],n4:['Herramientas','Tools'],n5:['Contacto','Contact'],
+n1:['Proyectos','Projects'],n4:['Herramientas','Tools'],n5:['Contacto','Contact'],
 nav:['Secciones','Sections'],fig:['Brazo robótico imprimiendo una pieza en hormigón capa a capa','Robotic arm printing a concrete piece layer by layer'],close:['Cerrar','Close'],
 role:['Técnico de Robótica y Automatización Industrial','Robotics & Industrial Automation Technician'],
 t1:['Integro, programo y piloto robots en proyectos de I+D: brazos industriales, robots móviles, cuadrúpedos y ROVs. Desde 2021 trabajo en un departamento de robótica e impresión 3D en Madrid.','I integrate, program and pilot robots in R&D projects: industrial arms, mobile robots, quadrupeds and ROVs. Since 2021 I have worked in a robotics and 3D printing department in Madrid.'],
-t2:['Ahora evalúo modelos VLA que guían robots con instrucciones en lenguaje natural, trabajo con Gaussian Splatting y desarrollo mis propias apps con IA.','I currently evaluate VLA models that guide robots with natural-language instructions, work with Gaussian Splatting and build my own apps with AI.'],
+
 b1:['Ver proyectos','See projects'],
-pl:['Proyectos de agosto de 2021 a hoy. Del montaje y la programación a la puesta en marcha y el pilotaje en campo.','Projects from August 2021 to today. From assembly and programming to commissioning and field operation.'],
-vh:['Robots que siguen instrucciones','Robots that follow instructions'],
-vl:['Banco de pruebas en simulación para evaluar modelos visión-lenguaje-acción (VLA), todo en local en un PC de escritorio. El robot recibe una orden en inglés, como «go to the red object», y la imagen de su cámara, y tiene que llegar al objeto pedido.','A simulation testbench to evaluate vision-language-action (VLA) models, running locally on a desktop PC. The robot receives an instruction in English, such as “go to the red object”, plus its camera image, and has to reach the requested object.'],
-v1:['Comparo varias arquitecturas de modelos VLA en las mismas escenas, con un modelo que no lee la instrucción como control para medir cuánto aporta el lenguaje.','I compare several VLA architectures on the same scenes, using a model that ignores the instruction as a control to measure what language adds.'],
-v2:['Pruebo el mismo modelo en robots distintos, uno de ruedas y un cuadrúpedo, sin reentrenarlo.','I test the same model on different robots, a wheeled one and a quadruped, without retraining it.'],
-v3:['Tareas de dificultad creciente: elegir por color y forma, comparar distancias y encadenar dos destinos.','Tasks of increasing difficulty: choosing by colour and shape, comparing distances and chaining two goals.'],
-v4:['Datos de un experto programado, aprendizaje por imitación, corrección con DAgger y evaluación reproducible.','Data from a scripted expert, imitation learning, DAgger corrections and reproducible evaluation.'],
-fh:['Cómo funciona','How it works'],
-f1:['Instrucción en lenguaje natural','Natural-language instruction'],f1s:['Por ejemplo, «go to the red object»','For example, “go to the red object”'],
-f2:['Cámara del robot','Robot camera'],f2s:['Lo único que ve el modelo','The only thing the model sees'],
-f3:['Modelo VLA','VLA model'],f3s:['Decide velocidad y giro varias veces por segundo','Decides speed and turn several times per second'],
-f4:['Robot en simulación','Simulated robot'],f4s:['De ruedas o cuadrúpedo, en MuJoCo','Wheeled or quadruped, in MuJoCo'],
-ah:['En qué estoy ahora',"What I'm working on"],
-al:['Además de los modelos VLA: entornos 3D para que naveguen los robots y mis propias herramientas.','Besides VLA models: 3D environments for robots to navigate, and my own tools.'],
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 hl:['Toca una tecnología marcada para ver en qué proyectos la he usado.','Tap a highlighted technology to see the projects where I used it.'],
 fl:['Robots y equipos con los que he trabajado','Robots and equipment I have worked with'],
 c1:['Formación','Education'],c1h:['Técnico Superior en Automatización y Robótica Industrial','Higher Technician Diploma in Industrial Automation and Robotics'],
 c2:['Idiomas','Languages'],c2h:['Español nativo','Native Spanish'],
-c3:['Cursos · Adams Formación','Courses · Adams Formación'],c3h:['Gestión de proyectos de software','Software project management'],c3s:['También ciberseguridad (ingeniería social) y protección de datos e IA','Also cybersecurity (social engineering) and data protection & AI'],
+ks:['Curso · Adams Formación','Course · Adams Formación'],sh:['Uso habitual','Day-to-day use'],sw:['También he trabajado con','I have also worked with'],c3h:['Gestión de proyectos de software','Software project management'],
 l1:['Español','Spanish'],l1s:['Nativo','Native'],l2:['Inglés','English'],l2s:['B2','B2'],l3:['Japonés','Japanese'],l3s:['A2.2','A2.2'],
 k1:['Gestión de proyectos de desarrollo de software','Software development project management'],k2:['Ciberseguridad: ingeniería social','Cybersecurity: social engineering'],k3:['Protección de datos e inteligencia artificial','Data protection and artificial intelligence'],
 c4:['Otros','Other'],c4h:['Carnet de conducir B','Driving licence (B)'],c4s:['Disponible en Madrid y alrededores','Available in Madrid and surrounding area'],
 fo:['Hablemos',"Let's talk"],cp:['Copiar email','Copy email'],wr:['Escribir','Write'],loc:['Madrid, España','Madrid, Spain'],tec:['Tecnología','Technology']
 };
 const P=[
- {t:['Robótica móvil · Mobile robotics','Mobile robotics'],h:['Base robótica propia y robot de visitas','In-house robot base and tour-guide robot'],p:['Selección de componentes, montaje y puesta en marcha de una base con sensores lidar, motores y drivers, que evolucionó hasta un robot de visitas autónomo para un campus. Pruebas de navegación y resolución de errores con ROS 2, también en plataformas MiR, Clearpath y Robotnik.','Component selection, assembly and commissioning of a base with lidar sensors, motors and drivers, which evolved into an autonomous tour-guide robot for a campus. Navigation testing and troubleshooting with ROS 2, also on MiR, Clearpath and Robotnik platforms.'],d:'tour'},
+ {t:['Robótica móvil · Mobile robotics','Mobile robotics'],h:['Base robótica propia y robot de visitas','In-house robot base and tour-guide robot'],p:['Selección de componentes, montaje y puesta en marcha de una base con sensores lidar, motores, drivers y otros componentes, que evolucionó hasta un robot de visitas autónomo para un campus. Pruebas de navegación y resolución de errores con ROS 2.\nTrabajos de resolución de errores con plataformas como MiR, Clearpath y Robotnik.','Component selection, assembly and commissioning of a base with lidar sensors, motors, drivers and other components, which evolved into an autonomous tour-guide robot for a campus. Navigation testing and troubleshooting with ROS 2.\nTroubleshooting work on platforms such as MiR, Clearpath and Robotnik.'],d:'tour'},
  {t:['Cuadrúpedos · Legged robots','Legged robots'],h:['Spot equipado para inspección','Spot equipped for inspection'],p:['Integración de un kit de cámaras e iluminación en un Spot de Boston Dynamics para inspección en entornos agresivos. Pilotaje y pruebas de cuadrúpedos Spot y Unitree.','Integration of a camera and lighting kit on a Boston Dynamics Spot for inspection in harsh environments. Piloting and testing of Spot and Unitree quadrupeds.'],d:'dog'},
- {t:['Brazos robóticos · Robotic arms','Robotic arms'],h:['Impresión 3D en hormigón y pellets','3D printing in concrete and pellets'],p:['Hormigón con brazo ABB: programación en RAPID y trabajo con hormigones de fraguado rápido de CyBe y Lafarge. Pellets con brazo FANUC: diseño de piezas y trayectorias en Rhinoceros y Grasshopper. Tareas sencillas con cobots de Universal Robots.','Concrete with an ABB arm: RAPID programming and hands-on work with CyBe and Lafarge rapid-setting concretes. Pellets with a FANUC arm: part and toolpath design in Rhinoceros and Grasshopper. Simple tasks on Universal Robots cobots.'],d:'print'},
- {t:['Gemelos digitales (digital twins)','Digital twins'],h:['Instalaciones industriales','Industrial facilities'],p:['Escaneado con Matterport y Leica y postprocesado de nubes de puntos para crear sus gemelos digitales (digital twins).','Scanning with Matterport and Leica and point cloud post-processing to build their digital twins.'],d:'twin'},
+ {t:['Brazos robóticos · Robotic arms','Robotic arms'],h:['Impresión 3D en hormigón y pellets','3D printing in concrete and pellets'],p:['Hormigón con brazo ABB: programación en RAPID y trabajo con hormigones de fraguado rápido de CyBe y Lafarge.\nPellets con brazo FANUC: diseño de piezas y trayectorias en Rhinoceros y Grasshopper.\nTareas sencillas con cobots de Universal Robots.','Concrete with an ABB arm: RAPID programming and hands-on work with CyBe and Lafarge rapid-setting concretes.\nPellets with a FANUC arm: part and toolpath design in Rhinoceros and Grasshopper.\nSimple tasks on Universal Robots cobots.'],d:'print'},
  {t:['Robótica submarina · Subsea robotics','Subsea robotics'],h:['Pilotaje de ROV','ROV piloting'],p:['Pilotaje de BlueROV2 en inspecciones subacuáticas con QGroundControl y Cockpit, además de su montaje y mantenimiento.','Piloting a BlueROV2 in underwater inspections with QGroundControl and Cockpit, plus its assembly and maintenance.'],d:'rov'},
- {t:['Taller · Digital fabrication','Digital fabrication'],h:['Fabricación digital','Workshop fabrication'],p:['CNC, corte láser, termoformado e impresión FDM (Creality, Markforged, Prusa) con PLA, PETG, ABS y nylon.','CNC, laser cutting, thermoforming and FDM printing (Creality, Markforged, Prusa) with PLA, PETG, ABS and nylon.'],d:'cnc'},
- {t:['Realidad aumentada · Augmented reality','Augmented reality'],h:['Materioteca digital','Digital material library'],p:['Materiales de construcción, como maderas, vinilos o paneles acústicos, en 3D y 2D dentro de una app móvil de realidad aumentada. Carga de contenidos en el CMS y corrección de incidencias, modelos 3D generados con IA, un script que convierte las muestras 2D en modelos GLB, pruebas y seguimiento con el cliente.','Construction materials such as wood, vinyl or acoustic panels in 3D and 2D inside an augmented reality mobile app. Loading content into the CMS and fixing issues, AI-generated 3D models, a script that turns 2D samples into GLB models, testing and client follow-up.'],d:'mat',w:1}
-];
-const NW=[
- {s:['Modelo navegable','Navigable model'],h:['Espacios reales en 3D con Gaussian Splatting','Real spaces in 3D with Gaussian Splatting'],p:['Reconstrucción de interiores a partir de fotos, como entorno para que el robot navegue, y de infraestructuras con fotos de dron georreferenciadas. COLMAP y Gaussian Splatting.','Reconstruction of indoor spaces from photos, as an environment for the robot to navigate, and of infrastructure from geotagged drone photos. COLMAP and Gaussian Splatting.'],d:'gs'},
- {s:['Proyecto personal','Personal project'],h:['Apps para el día a día','Apps for everyday use'],p:['Desarrollo aplicaciones de uso diario con asistentes de programación por IA, del prototipo a la herramienta que uso cada día.','I build everyday apps with AI coding assistants, from prototype to a tool I use every day.'],d:'app'}
+ {t:['IA aplicada · AI for robotics','AI for robotics'],h:['Robots que siguen instrucciones','Robots that follow instructions'],p:['Banco de pruebas en simulación para evaluar modelos visión-lenguaje-acción (VLA): el robot recibe una orden en lenguaje natural y la imagen de su cámara, y debe llegar al objeto pedido. Comparación de arquitecturas, pruebas en un robot de ruedas y en un cuadrúpedo, aprendizaje por imitación y corrección con DAgger.','Simulation testbench to evaluate vision-language-action (VLA) models: the robot receives a natural-language instruction and its camera image, and must reach the requested object. Architecture comparison, tests on a wheeled robot and a quadruped, imitation learning and DAgger correction.'],d:'vla'},
+ {t:['Gemelos digitales (digital twins)','Digital twins'],h:['Instalaciones industriales con Matterport','Industrial facilities with Matterport'],p:['Escaneado de instalaciones con cámara y software Matterport, además de Leica, y postprocesado de nubes de puntos para crear sus gemelos digitales (digital twins).','Scanning facilities with Matterport camera and software, plus Leica, and point cloud post-processing to build their digital twins.'],d:'twin'},
+ {t:['Captura 3D · 3D capture','3D capture'],h:['Espacios reales en 3D con Gaussian Splatting','Real spaces in 3D with Gaussian Splatting'],p:['Reconstrucción 3D a partir de fotos con COLMAP y Gaussian Splatting. En interiores, generación de un entorno donde un robot pueda navegar; en exteriores, reconstrucción de una infraestructura con fotos de dron georreferenciadas.','3D reconstruction from photos with COLMAP and Gaussian Splatting. Indoors, building an environment where a robot can navigate; outdoors, reconstructing a piece of infrastructure from geotagged drone photos.'],d:'gs'},
+ {t:['Taller · Digital fabrication','Digital fabrication'],h:['Fabricación digital','Workshop fabrication'],p:['Manejo de distintas impresoras 3D: Creality, Prusa, Raise3D y Markforged, esta última con fibra de carbono. Impresión en PLA, PETG, ABS y nylon.\nManejo de máquinas de CNC, corte láser y termoformado.','Operating a range of 3D printers: Creality, Prusa, Raise3D and Markforged, the latter with carbon fibre. Printing in PLA, PETG, ABS and nylon.\nOperating CNC, laser cutting and thermoforming machines.'],d:'cnc'},
+ {t:['Realidad aumentada · Augmented reality','Augmented reality'],h:['Materioteca digital','Digital material library'],p:['Digitalización de materiales de construcción en 3D y 2D para una app móvil de realidad aumentada: carga de contenidos, generación de modelos 3D y pruebas.','Digitisation of construction materials in 3D and 2D for an augmented reality mobile app: content loading, 3D model generation and testing.'],d:'mat'}
 ];
 const F=[[['Brazos','Arms'],'ABB, FANUC, Universal Robots'],[['Móviles','Mobile'],'AMR, AGV, MiR, Clearpath, Robotnik'],[['Cuadrúpedos','Quadrupeds'],'Boston Dynamics Spot, Unitree'],[['Submarinos','Subsea'],'BlueROV2'],[['Sensores','Sensors'],'Lidar'],[['Escáneres 3D','3D scanners'],'Matterport, Leica']];
-const S=[[['Programación · Programming','Programming'],'Python, RAPID (ABB), C/C++ básico, ROS 2, Gazebo, Git y GitHub, Linux, CUDA'],[['IA y simulación · AI & robotics simulation','AI & robotics simulation'],'Modelos VLA, aprendizaje por imitación, LeRobot, PyTorch, MuJoCo, Gymnasium'],[['Diseño y fabricación · Toolpath planning & 3D printing','Toolpath planning & 3D printing'],'Rhinoceros, Grasshopper, CAD/CAE, PrusaSlicer, Cura'],[['Captura 3D · Point clouds & photogrammetry','3D capture: point clouds & photogrammetry'],'Nubes de puntos, COLMAP, Gaussian Splatting, SuperSplat, fotogrametría, Meshy, GLB'],[['Web, apps y gestión · Project & client management','Web, apps & project management'],'Realidad aumentada, Django, Seguimiento con cliente'],[['Teleoperación · Teleoperation','Teleoperation'],'QGroundControl, Mission Planner, Cockpit']];
-const CL={'Nubes de puntos':'Point clouds','fotogrametría':'Photogrammetry','Modelos VLA':'VLA models','aprendizaje por imitación':'Imitation learning','Realidad aumentada':'Augmented reality','Seguimiento con cliente':'Client management','C/C++ básico':'C/C++ (basic)','Git y GitHub':'Git and GitHub'};
+const S=[[['sh'],'Python, ROS 2, Git y GitHub, Linux, Modelos VLA, Aprendizaje por imitación, LeRobot, PyTorch, MuJoCo, COLMAP, Gaussian Splatting, Fotogrametría'],[['sw'],'RAPID (ABB), Rhinoceros, Grasshopper, PrusaSlicer, Cura, Nubes de puntos, Realidad aumentada, Django, QGroundControl, Cockpit']];
+const CL={'Nubes de puntos':'Point clouds','Fotogrametría':'Photogrammetry','Modelos VLA':'VLA models','Aprendizaje por imitación':'Imitation learning','Realidad aumentada':'Augmented reality','Seguimiento con cliente':'Client management','C/C++ básico':'C/C++ (basic)','Git y GitHub':'Git and GitHub'};
 const lab=x=>LG==='en'&&CL[x]?CL[x]:x;
 const T={
 'ABB':[['print','Programación en RAPID y trabajo con hormigones de fraguado rápido','RAPID programming and work with rapid-setting concretes']],
@@ -357,18 +319,16 @@ const T={
 'BlueROV2':[['rov','Montaje, mantenimiento y pilotaje en inspecciones subacuáticas','Assembly, maintenance and piloting in underwater inspections']],
 'QGroundControl':[['rov','Control y pilotaje del ROV','ROV control and piloting']],
 'Cockpit':[['rov','Control y pilotaje del ROV','ROV control and piloting']],
-'Mission Planner':[['rov','Configuración y pilotaje del vehículo','Vehicle setup and piloting']],
 'Matterport':[['twin','Escaneado de instalaciones para gemelos digitales','Scanning facilities for digital twins']],
 'Leica':[['twin','Escaneado láser de alta precisión','High-precision laser scanning']],
 'Nubes de puntos':[['twin','Postprocesado de los escaneos','Scan post-processing'],['gs','Nube de puntos de partida para la reconstrucción','Initial point cloud for the reconstruction']],
-'Python':[['vla','Entorno de simulación, entrenamiento y evaluación de modelos','Simulation environment, model training and evaluation'],['gs','Entrenamiento de los modelos 3D','Training the 3D models'],['app','Desarrollo de mis propias apps','Building my own apps']],
+'Python':[['vla','Entorno de simulación, entrenamiento y evaluación de modelos','Simulation environment, model training and evaluation'],['gs','Entrenamiento de los modelos 3D','Training the 3D models']],
 'Git y GitHub':[['tour','Control de versiones en robótica móvil','Version control in mobile robotics'],['vla','Control de versiones del banco de pruebas','Version control for the testbench']],
 'Linux':[['gs','Entorno de reconstrucción en Ubuntu y WSL2','Reconstruction environment on Ubuntu and WSL2']],
-'CUDA':[['vla','Entrenamiento de modelos en GPU','GPU model training'],['gs','COLMAP y Gaussian Splatting acelerados por GPU','GPU-accelerated COLMAP and Gaussian Splatting']],
 'Imitation learning':[['vla','Aprendizaje por imitación a partir de demostraciones de un experto programado','Imitation learning from scripted expert demonstrations']],
 'Autonomous navigation':[['vla','Navegación autónoma guiada por instrucciones en lenguaje natural','Autonomous navigation guided by natural-language instructions'],['tour','Pruebas de navegación autónoma del robot de visitas','Autonomous navigation tests of the tour-guide robot']],
 'Modelos VLA':[['vla','Comparación de varias arquitecturas en navegación por instrucciones','Comparison of several architectures for instruction-following navigation']],
-'aprendizaje por imitación':[['vla','Entrenamiento a partir de demostraciones de un experto programado','Training from scripted expert demonstrations']],
+'Aprendizaje por imitación':[['vla','Entrenamiento a partir de demostraciones de un experto programado','Training from scripted expert demonstrations']],
 'LeRobot':[['vla','Entrenamiento y evaluación de los modelos','Model training and evaluation']],
 'PyTorch':[['vla','Entrenamiento de modelos en GPU','GPU model training'],['gs','Entrenamiento de Gaussian Splatting','Gaussian Splatting training']],
 'MuJoCo':[['vla','Simulación de un robot de ruedas y un cuadrúpedo','Simulation of a wheeled robot and a quadruped']],
@@ -384,16 +344,12 @@ const T={
 'Cura':[['cnc','Laminado para impresión FDM','Slicing for FDM printing']],
 'COLMAP':[['gs','Posiciones de cámara y nube de puntos a partir de fotos','Camera poses and point cloud from photos']],
 'Gaussian Splatting':[['gs','Reconstrucción 3D fotorrealista de interiores e infraestructuras','Photorealistic 3D reconstruction of interiors and infrastructure']],
-'SuperSplat':[['gs','Visualización y revisión de los modelos 3D','Viewing and reviewing the 3D models']],
-'fotogrametría':[['gs','Captura de interiores y de infraestructuras con dron','Capturing interiors, and infrastructure by drone']],
-'Meshy':[['mat','Generación de modelos 3D de materiales con IA','AI generation of 3D material models']],
-'GLB':[['mat','Script que convierte imágenes PNG sin fondo en modelos GLB','Script that turns background-free PNG images into GLB models']],
-'Django':[['mat','Carga de contenidos y modelos 3D, y corrección de iconos de la experiencia AR desde el administrador','Loading content and 3D models, and fixing AR icons from the admin']],
+'Fotogrametría':[['gs','Captura de interiores y de infraestructuras con dron','Capturing interiors, and infrastructure by drone']],
+'Django':[['mat','Carga de contenidos desde el administrador','Loading content from the admin panel']],
 'Realidad aumentada':[['mat','Contenidos 3D y 2D para la experiencia AR','3D and 2D content for the AR experience']],
-'Seguimiento con cliente':[['mat','Seguimiento del proyecto con el cliente','Project follow-up with the client']]
 };
 const VC='Imitation learning, Autonomous navigation, MuJoCo, LeRobot, PyTorch, Gymnasium, Evo-1, SmolVLA, ACT, DAgger, ONNX';
-const PI=()=>{const o={vla:[I.vh,['IA aplicada a robots','AI for robotics']]};P.forEach(x=>o[x.d]=[x.h,x.t]);NW.forEach(x=>o[x.d]=[x.h,x.s]);return o};
+const PI=()=>{const o={};P.forEach(x=>o[x.d]=[x.h,x.t]);return o};
 let seed=7;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
 const D={
 amr:()=>`<path class="s" d="M14 128H186" stroke-dasharray="2 8"/><path class="c" d="M100 34c20 0 28 10 28 30v36H72V64c0-20 8-30 28-30Z"/>${[84,97,110].map(x=>`<rect class="o" x="${x}" y="46" width="7" height="46" rx="3.5"/>`).join('')}<ellipse class="k" cx="100" cy="34" rx="22" ry="7"/><rect class="k" x="56" y="98" width="88" height="20" rx="10"/><circle class="c" cx="74" cy="120" r="6"/><circle class="c" cx="126" cy="120" r="6"/><path class="s" d="M150 108c10-8 18-8 26-2" stroke-dasharray="3 5"/>`,
@@ -403,7 +359,6 @@ twin:()=>{seed=11;const seg=[[40,124,40,40],[70,124,70,40],[40,40,70,40],[40,70,
 rov:()=>`<path class="s" d="M12 22q12-8 24 0t24 0 24 0 24 0 24 0 24 0 24 0" opacity=".5"/><path class="oc" d="M150 82 196 120H140Z"/><rect class="o" x="60" y="42" width="84" height="16" rx="8"/><rect class="c" x="56" y="56" width="92" height="40" rx="18"/><circle class="k" cx="148" cy="76" r="9"/><circle class="c" cx="72" cy="96" r="8"/><circle class="c" cx="132" cy="96" r="8"/><circle class="s" cx="40" cy="60" r="4"/><circle class="s" cx="30" cy="44" r="3"/><circle class="s" cx="38" cy="30" r="2"/>`,
 cnc:()=>`<rect class="k" x="26" y="112" width="148" height="10" rx="5"/><rect class="c" x="46" y="100" width="108" height="12" rx="6"/><rect class="k" x="34" y="28" width="12" height="84" rx="6"/><rect class="k" x="154" y="28" width="12" height="84" rx="6"/><rect class="c" x="34" y="24" width="132" height="16" rx="8"/><rect class="o" x="91" y="40" width="22" height="34" rx="10"/><path class="s" d="M102 74v18"/><path class="s" d="M84 98l-6-6m42 6 6-6m-30-4-4-6" stroke-dasharray="2 4"/>`,
 tour:()=>`<path class="s" d="M14 120C50 120 46 84 84 84S120 116 150 104 176 60 188 56" stroke-dasharray="3 6"/>${[[14,120],[84,84],[150,104],[188,56]].map(([x,y])=>`<circle class="o" cx="${x}" cy="${y}" r="5"/>`).join('')}<path class="c" d="M100 30c14 0 20 8 20 22v30H80V52c0-14 6-22 20-22Z"/><circle class="k" cx="100" cy="48" r="7"/><rect class="k" x="76" y="80" width="48" height="14" rx="7"/>`,
-app:()=>`<rect class="c" x="70" y="12" width="60" height="116" rx="16"/>${[[80,30],[104,30],[80,54],[104,54],[80,78],[104,78]].map(([x,y],i)=>`<rect class="${i==1||i==4?'o':'k'}" x="${x}" y="${y}" width="16" height="16" rx="6" opacity="${i==1||i==4?1:.75}"/>`).join('')}<rect class="k" x="90" y="110" width="20" height="5" rx="2.5"/><path class="s" d="M140 40c14 4 22 12 26 26M44 100c-10-4-16-12-18-24" stroke-dasharray="3 6"/>`,
 mat:()=>`<g transform="rotate(-10 60 76)"><rect class="c" x="22" y="40" width="70" height="70" rx="12"/><path class="s" d="M32 56c14-4 30 4 50-2M32 72c16-6 32 2 50-4M32 88c14-2 28 6 50 0" style="stroke-width:1.6"/></g><g transform="rotate(6 104 70)"><rect class="c" x="70" y="34" width="70" height="70" rx="12"/>${[0,1,2,3].map(r=>[0,1,2,3].map(c=>`<circle class="k" cx="${84+c*14}" cy="${48+r*14}" r="3"/>`).join('')).join('')}</g><path class="c" d="M150 54l26 14v28l-26 14-26-14V68Z"/><path class="o" d="M150 54l26 14-26 14-26-14Z"/><path class="s" d="M150 82v28" style="stroke-width:2"/>`,
 own:()=>`<rect class="c" x="40" y="54" width="120" height="44" rx="22" stroke-dasharray="6 5"/><circle class="c" cx="66" cy="108" r="14"/><circle class="c" cx="134" cy="108" r="14"/><path class="s" d="M100 54V28"/><circle class="o" cx="100" cy="22" r="9"/><path class="s" d="M70 76h20m20 0h20" stroke-dasharray="3 5"/>`,
 vla:()=>`<rect class="c" x="10" y="52" width="44" height="34" rx="14"/><circle class="o" cx="32" cy="69" r="9"/><path class="s" d="M60 69h14m-5-5 5 5-5 5"/><path class="c" d="M80 50h48a6 6 0 0 1 6 6v22a6 6 0 0 1-6 6h-30l-10 10v-10h-8a6 6 0 0 1-6-6V56a6 6 0 0 1 6-6Z"/><path class="s" d="M90 62h34M90 72h22"/><path class="s" d="M140 69h14m-5-5 5 5-5 5"/><path class="s" d="M162 96c10-8 10-28 26-34" stroke-dasharray="4 5"/><path class="o" d="M182 56l10 4-8 8z"/>`,
@@ -420,16 +375,14 @@ document.querySelectorAll('[data-i]').forEach(e=>{e.textContent=tr(I[e.dataset.i
 document.querySelectorAll('[data-ia]').forEach(e=>{e.setAttribute('aria-label',tr(I[e.dataset.ia]))});
 $('roleen').hidden=LG==='en';
 $('les').setAttribute('aria-pressed',LG==='es');$('len').setAttribute('aria-pressed',LG==='en');
-$('pj').innerHTML=P.map(o=>`<article class="card${o.w?' wide':''}" id="p-${o.d}"><div class="pic">${svg(o.d,tr(o.h))}</div><div class="tx"><span class="tag">${tr(o.t)}</span><h3>${tr(o.h)}</h3><p>${tr(o.p)}</p></div></article>`).join('');
-$('nw').innerHTML=NW.map(o=>`<div class="item" id="p-${o.d}">${svg(o.d,tr(o.h))}<span class="pill">${tr(o.s)}</span><h3>${tr(o.h)}</h3><p>${tr(o.p)}</p></div>`).join('');
-$('vchips').innerHTML=chips(VC);
+$('pj').innerHTML=P.map(o=>`<article class="card${o.w?' wide':''}${o.r?' rev':''}" id="p-${o.d}"><div class="pic">${svg(o.d,tr(o.h))}</div><div class="tx"><span class="tag">${tr(o.t)}</span><h3>${tr(o.h)}</h3>${tr(o.p).split('\n').map(x=>`<p>${x}</p>`).join('')}</div></article>`).join('');
 $('fleet').innerHTML=F.map(([a,b])=>`<div class="row"><span>${tr(a)}</span>${chips(b)}</div>`).join('');
-$('soft').innerHTML=S.map(([a,b])=>`<div style="margin-bottom:22px"><p class="sub">${tr(a)}</p>${chips(b)}</div>`).join('');
+$('soft').innerHTML=S.map(([a,b])=>`<div style="margin-bottom:22px"><p class="sub">${tr(I[a[0]])}</p>${chips(b)}</div>`).join('');
 if(typeof draw==='function')draw();
 };
 const setLang=l=>{LG=l;try{localStorage.setItem('lang',l)}catch(e){}if(!ov.hidden){back=null;close()}render()};
 const open=(t,el)=>{back=el;const L=T[t],pi=PI(),n=L.length;$('sht').textContent=lab(t);$('shn').textContent=LG==='en'?(n===1?'Used in 1 project':`Used in ${n} projects`):(n===1?'Aparece en 1 proyecto':`Aparece en ${n} proyectos`);
-$('shl').innerHTML=L.map(([k,es,en])=>{const id=k==='vla'?'vla':'p-'+k;const area=tr(pi[k][1]).split(' · ')[0];return`<li><a href="#${id}" data-id="${id}"><span class="tg">${area}</span><b>${tr(pi[k][0])}</b><span class="r">${LG==='en'?en:es}</span></a></li>`}).join('');
+$('shl').innerHTML=L.map(([k,es,en])=>{const id='p-'+k;const area=tr(pi[k][1]).split(' · ')[0];return`<li><a href="#${id}" data-id="${id}"><span class="tg">${area}</span><b>${tr(pi[k][0])}</b><span class="r">${LG==='en'?en:es}</span></a></li>`}).join('');
 ov.hidden=false;document.body.style.overflow='hidden';$('shx').focus()};
 document.addEventListener('click',e=>{const b=e.target.closest('.tch');if(b){open(b.dataset.t,b);return}
 const a=e.target.closest('.pl a');if(a){back=null;close();const t=$(a.dataset.id);if(t){t.classList.remove('flash');void t.offsetWidth;t.classList.add('flash')}return}
